@@ -1,13 +1,22 @@
 {
   "name": "レシピまとめ",
   "short_name": "レシピ",
-  "description": "お気に入りレシピを保存・管理",
   "start_url": "/recipe",
   "display": "standalone",
   "background_color": "#0f0f13",
   "theme_color": "#0f0f13",
   "orientation": "portrait",
   "icons": [
-    { "src": "/icon-recipe.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "/icon-recipe-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-recipe-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

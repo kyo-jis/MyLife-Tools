@@ -1,13 +1,22 @@
 {
   "name": "筋トレ記録",
   "short_name": "筋トレ",
-  "description": "トレーニングを記録・分析",
   "start_url": "/workout",
   "display": "standalone",
   "background_color": "#0f0f13",
   "theme_color": "#0f0f13",
   "orientation": "portrait",
   "icons": [
-    { "src": "/icon-workout.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "/icon-workout-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-workout-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

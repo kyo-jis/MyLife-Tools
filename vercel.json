@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/subscription", "destination": "/subscription.html" },
+    { "source": "/workout",      "destination": "/workout.html" },
+    { "source": "/recipe",       "destination": "/recipe.html" }
+  ]
+}
