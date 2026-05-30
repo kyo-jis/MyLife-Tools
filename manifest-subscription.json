@@ -1,0 +1,13 @@
+{
+  "name": "サブスク管理",
+  "short_name": "サブスク",
+  "description": "毎月のサブスクを一括管理",
+  "start_url": "/subscription",
+  "display": "standalone",
+  "background_color": "#0f0f13",
+  "theme_color": "#0f0f13",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icon-subscription.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyLife Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="manifest" href="/manifest-portal.json">
+  <meta name="theme-color" content="#0f0f13">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MyLife Tools">
+  <link rel="apple-touch-icon" href="/icon-portal.svg">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f5f0;
+      --ink: #1a1a18;
+      --muted: #9a9890;
+      --line: #e0ddd7;
+      --accent-sub: #3d6b8e;
+      --accent-fit: #4a7c5a;
+      --accent-rec: #8e5a3d;
+      --card-bg: #ffffff;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 8vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .tagline {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Grid ── */
+    main {
+      padding: 2.5rem 1.25rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 1.75rem 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.22s ease;
+    }
+
+    .card:active {
+      transform: scale(0.985);
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+        transform: translateY(-2px);
+      }
+      .card:hover::after {
+        transform: scaleY(1);
+      }
+    }
+
+    .card.sub  { --accent: var(--accent-sub); }
+    .card.fit  { --accent: var(--accent-fit); }
+    .card.rec  { --accent: var(--accent-rec); }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.3rem;
+    }
+
+    .card-body { flex: 1; }
+
+    .card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .card-arrow {
+      font-size: 1rem;
+      color: var(--muted);
+      align-self: center;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    @media (hover: hover) {
+      .card:hover .card-arrow {
+        transform: translateX(4px);
+        color: var(--accent);
+      }
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    /* ── Entrance animation ── */
+    .card {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.45s ease forwards;
+    }
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.15s; }
+    .card:nth-child(3) { animation-delay: 0.25s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      opacity: 0;
+      animation: fadeUp 0.4s ease 0s forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="site-label">MyLife Tools</p>
+    <h1>毎日を、<em>シンプル</em>に。</h1>
+    <p class="tagline">生活をととのえる、3つのツール</p>
+  </header>
+
+  <main>
+    <a class="card sub" href="subscription.html">
+      <div class="icon">💳</div>
+      <div class="card-body">
+        <p class="card-title">サブスク管理</p>
+        <p class="card-desc">月額・年額サービスを一覧で把握。<br>毎月いくら払っているか可視化。</p>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a class="card fit" href="workout.html">
+      <div class="icon">💪</div>
+      <div class="card-body">
+        <p class="card-title">筋トレ記録</p>
+        <p class="card-desc">種目・セット・回数・重量を記録。<br>トレーニングの積み上げを確認。</p>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a class="card rec" href="recipe.html">
+      <div class="icon">🍳</div>
+      <div class="card-body">
+        <p class="card-title">レシピまとめ</p>
+        <p class="card-desc">お気に入りレシピを保存・管理。<br>材料・手順をすっきり整理。</p>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+  </main>
+
+  <footer>
+    © 2026 MyLife Tools
+  </footer>
+
+</body>
+</html>
