@@ -1,6 +1,6 @@
 {
-  "name": "MyLife Tools",
-  "short_name": "MyLife",
+  "name": "Totonoi",
+  "short_name": "Totonoi",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f0f13",
@@ -18,5 +18,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "description": "暮らしを整えるライフダッシュボード"
 }
